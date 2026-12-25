@@ -44,13 +44,60 @@ html[data-theme=light] .contact-information,html[data-theme=light] .contact-form
 html[data-theme=light] input,html[data-theme=light] textarea,html[data-theme=light] select{background:#fff!important;border-color:rgba(0,0,0,.2)!important;color:#1f1b14}
 html[data-theme=light] .x-calc select option{background:#fff;color:#1f1b14}
 
-/* Antique light theme: parchment, wine, walnut, bronze */
-html[data-theme=light]{--bg-primary:#f8f2e7;--bg-secondary:#f1e8d8;--bg-card:#fffcf5;--ivory:#4a1826;--text-primary:#33201d;--text-secondary:#5a453d;--text-muted:#76625a;--gold:#8a5524;--gold-light:#74431c;--gold-soft:rgba(138,85,36,.1);--border:rgba(116,67,28,.28)}
-html[data-theme=light] .section-heading h2,html[data-theme=light] .hero-content h1,html[data-theme=light] .hero-content h2,html[data-theme=light] h3,html[data-theme=light] .brand-text strong{color:#4a1826}
-html[data-theme=light] .section-heading h2 span,html[data-theme=light] .hero-content h1 span,html[data-theme=light] .final-cta h2 span,html[data-theme=light] .hero-stat strong{background:linear-gradient(120deg,#7c2438 0%,#8f4a2b 55%,#80601f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-html[data-theme=light] .hero-stat{background:#fffcf5;border-color:var(--border)}
-html[data-theme=light] .project-card[data-featured]{border-color:rgba(124,36,56,.45);box-shadow:0 18px 40px -20px rgba(74,24,38,.45)}
-html[data-theme=light] .project-card[data-featured] .project-link{color:#fff7e8;background:linear-gradient(135deg,#8a2b42,#4a1826);box-shadow:0 5px 0 #2e0e18}
-html[data-theme=light] .filters button{color:#4a1826;background:#fffcf5;box-shadow:inset 0 0 0 1px var(--border)}
-html[data-theme=light] .filters button[aria-pressed=true]{color:#fff7e8;background:#5c1f30}
-html[data-theme=light] .x-steps li::before{background:#5c1f30;color:#f6dfae}
+/* Peacock light theme: ivory, emerald, royal gold */
+html[data-theme=light]{--bg-primary:#fdfaf3;--bg-secondary:#f4f1e6;--bg-card:#ffffff;--ivory:#06473f;--text-primary:#10201d;--text-secondary:#2f4440;--text-muted:#4d605c;--gold:#8a6100;--gold-light:#06645a;--gold-soft:rgba(6,100,90,.09);--border:rgba(6,71,63,.28)}
+html[data-theme=light] .section-heading h2,html[data-theme=light] .hero-content h1,html[data-theme=light] .hero-content h2,html[data-theme=light] h3,html[data-theme=light] .brand-text strong{color:#06473f}
+html[data-theme=light] .section-heading h2 span,html[data-theme=light] .hero-content h1 span,html[data-theme=light] .final-cta h2 span,html[data-theme=light] .hero-stat strong{background:none;color:#8a6100;-webkit-text-fill-color:#8a6100}
+html[data-theme=light] .hero-stat{background:#fff;border-color:var(--border)}
+html[data-theme=light] .project-card[data-featured]{border-color:#06645a;box-shadow:none}
+html[data-theme=light] .project-card[data-featured] .project-link,html[data-theme=light] .filters button[aria-pressed=true]{color:#fff;background:#06473f;box-shadow:0 4px 0 #c99a2e}
+html[data-theme=light] .filters button{color:#06473f;background:#fff;box-shadow:inset 0 0 0 1px var(--border)}
+html[data-theme=light] .x-steps li::before{background:#06473f;color:#ffdf8a}
+
+/* Blur bilkul band */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+body::before,.hero-image-glow{display:none!important}
+html[data-theme=light] body{background:#fdfaf3}
+html[data-theme=light] .site-header{background:#fff;box-shadow:0 2px 0 #c99a2e}
+html[data-theme=light] .hero-image-frame{box-shadow:0 0 0 3px #c99a2e,10px 10px 0 3px #06473f}
+
+/* Pricing: rang barang shahi cards */
+#pricing .x-grid{gap:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+#pricing .x-box{--j:#06574c;--i:"🌐";display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 22px 26px;overflow:hidden;background:#fffdf7;border:2px solid #c99a2e;border-radius:140px 140px 20px 20px;box-shadow:0 8px 0 var(--j)}
+#pricing .x-box:nth-child(2){--j:#136f3a;--i:"💬"}
+#pricing .x-box:nth-child(3){--j:#3c2a7a;--i:"✨"}
+#pricing .x-box:nth-child(4){--j:#9a3b12;--i:"⚙️"}
+#pricing .x-box:nth-child(5){--j:#14508c;--i:"📣"}
+#pricing .x-box:nth-child(6){--j:#8c1d4f;--i:"🎮"}
+#pricing .x-box::before{content:var(--i);align-self:stretch;margin:0 -22px 20px;padding:34px 0 22px;font-size:46px;line-height:1.2;background:var(--j);border-bottom:5px double #ffdf8a}
+#pricing .x-box h3{color:var(--j);font-size:28px}
+#pricing .x-box p{color:#3a4643}
+#pricing .x-price{margin:auto 0 0;padding:10px 0;width:100%;color:var(--j);border-block:1px dashed #c99a2e}
+#pricing .x-box p{margin-bottom:18px}
+#pricing .text-link{margin-top:18px;padding:11px 34px;border-radius:100px;background:var(--j);color:#fff}
+
+/* Calculator: emerald panel */
+#calculator .x-calc{padding:34px 24px;background:#06473f;border:3px solid #c99a2e;border-radius:28px;outline:1px solid #c99a2e;outline-offset:7px;box-shadow:none;color:#fff}
+#calculator .x-calc::before{content:"🧮";display:grid;place-items:center;width:78px;height:78px;margin:0 auto 22px;font-size:38px;border-radius:50%;background:#ffdf8a;box-shadow:0 0 0 5px #06473f,0 0 0 7px #c99a2e}
+#calculator label{color:#fff}
+#calculator select{background:#fffdf7!important;color:#10201d!important;border:2px solid #c99a2e!important;font-size:17px;font-weight:700}
+#calculator select option{background:#fff;color:#10201d}
+#calculator .x-check{margin-bottom:12px;padding:15px 18px;border:1px solid #c99a2e;border-radius:14px;background:#0a574d;cursor:pointer}
+#calculator .x-check:has(:checked){background:#ffdf8a;color:#10201d;font-weight:700}
+#calculator .x-check input{accent-color:#06473f}
+#calculator .x-total{padding:18px;text-align:center;color:#ffdf8a;border-block:2px dashed #c99a2e}
+#calculator .btn{display:block;width:100%;font-size:17px}
+
+/* Care aur referral */
+#care .x-grid{gap:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#care .x-box{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 26px;background:#3c1f5c;border:2px solid #ffdf8a;border-radius:24px;outline:6px solid #3c1f5c;outline-offset:0;box-shadow:0 0 0 8px #c99a2e}
+#care .x-box:first-child{background:#7a1f3d;outline-color:#7a1f3d}
+#care .x-box::before{content:"🤝";display:grid;place-items:center;width:84px;height:84px;margin-bottom:18px;font-size:40px;border-radius:50%;background:#ffdf8a}
+#care .x-box:first-child::before{content:"🛡️"}
+#care .x-box h3{color:#ffdf8a;font-size:30px}
+#care .x-box p,#care .x-box .x-price{color:#fff}
+#care .x-box .btn{margin-top:auto;background:#ffdf8a;color:#25141c;border:0}
+#care .x-box .x-price{margin-bottom:18px}
+/* Buttons par dhundhli chamak band */
+.btn,.cv-button,.x-wa,.hero-floating-label,.final-cta-content{box-shadow:none!important}
+.btn-primary{box-shadow:0 4px 0 #7d551c!important}
