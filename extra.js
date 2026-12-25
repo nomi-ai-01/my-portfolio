@@ -78,7 +78,7 @@ var REFERRAL_PERCENT = 10; // Maslan 10. 0 = "pehle se tay hoga"
     $$("[data-price]").forEach(function (el) {
       var n = PRICES[el.getAttribute("data-price")];
       el.textContent = n > 0
-        ? el.hasAttribute("data-fixed") ? money(n) : (el.hasAttribute("data-monthly") ? money(n) + t(" per month", " har mahine") : t("From ", "Shuru ") + money(n)))
+        ? el.hasAttribute("data-fixed") ? money(n) : (el.hasAttribute("data-monthly") ? money(n) + t(" per month", " har mahine") : t("From ", "Shuru ") + money(n))
         : t("Price on WhatsApp", "Qeemat WhatsApp par");
     });
     var ref = $("#referral-rate");
