@@ -1,0 +1,45 @@
+/* Naye sections: problem, process, pricing, calculator, care, referral, FAQ, preview, toggles */
+.x-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.x-box{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:26px}
+.x-box h3{font-family:var(--font-heading);font-size:25px;line-height:1.25;margin-bottom:10px;color:var(--ivory)}
+.x-box p{color:var(--text-secondary)}
+.x-box .btn{margin-top:18px}
+.x-steps{counter-reset:s;list-style:none}
+.x-steps li{counter-increment:s}
+.x-steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;margin-bottom:14px;border-radius:50%;background:var(--gold);color:#17120a;font-weight:800}
+.x-price{display:block;margin-top:14px;font-weight:800;font-size:20px;color:var(--gold-light)}
+.x-narrow{max-width:760px;margin-inline:auto}
+.x-calc label{display:block;margin-bottom:8px;font-weight:600}
+.x-calc select{width:100%;padding:14px;color:var(--text-primary);margin-bottom:20px}
+.x-calc select option{background:#1b1b1e;color:#f4f0e9}
+.x-calc .x-check{display:flex;gap:12px;align-items:center;font-weight:400;padding:8px 0}
+.x-check input{width:20px;height:20px;accent-color:var(--gold);flex:none}
+.x-total{margin:18px 0;font-size:20px;font-weight:800;color:var(--gold-light)}
+.x-faq details{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;padding:16px 20px}
+.x-faq summary{cursor:pointer;font-weight:700}
+.x-faq details p{margin-top:10px;color:var(--text-secondary)}
+.x-preview-btn{display:block;margin-top:14px;padding:9px 18px;border-radius:100px;border:1px solid var(--gold);background:transparent;color:var(--gold-light);font-weight:600;cursor:pointer}
+.x-modal{width:min(96vw,1100px);height:90vh;height:90dvh;margin:auto;padding:0;border:1px solid var(--gold);border-radius:16px;background:var(--bg-primary);color:var(--text-primary)}
+.x-modal[open]{display:flex;flex-direction:column}
+.x-modal::backdrop{background:rgba(0,0,0,.8)}
+.x-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:10px}
+.x-bar button,.x-bar a{padding:7px 14px;border-radius:100px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-size:13px;cursor:pointer}
+.x-bar button[aria-pressed=true]{background:var(--gold);color:#17120a}
+.x-stage{flex:1;overflow:hidden;position:relative;background:#000}
+.x-stage iframe{position:absolute;top:0;border:0;background:#fff;transform-origin:top left}
+.x-float{position:fixed;z-index:1500;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.x-wa{right:16px;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.x-wa img{width:30px;height:30px}
+.x-tools{left:12px;display:flex;gap:8px}
+.x-tools button{min-width:46px;height:42px;padding:0 12px;border-radius:100px;border:1px solid var(--gold);background:var(--bg-card);color:var(--text-primary);font-weight:700;font-size:13px;cursor:pointer}
+.site-footer{padding-bottom:80px}
+@media(min-width:901px) and (max-width:1350px){.nav-link{padding-inline:7px;font-size:12px}.brand-text small{display:none}}
+
+/* Light mode */
+html[data-theme=light]{--bg-primary:#fbf8f2;--bg-secondary:#f3eee3;--bg-card:#fff;--bg-card-hover:#faf5ea;--ivory:#1f1b14;--text-primary:#1f1b14;--text-secondary:#4b453a;--text-muted:#6d665a;--gold:#9a6a20;--gold-light:#7d541a;--border:rgba(154,106,32,.3);--border-light:rgba(0,0,0,.1);--gold-grad:linear-gradient(135deg,#f6d9a0,#d9ad68 55%,#c49350)}
+html[data-theme=light] body,html[data-theme=light] main .section,html[data-theme=light] .site-footer{background:var(--bg-primary)}
+html[data-theme=light] .site-header,html[data-theme=light] .navigation.is-open{background:rgba(255,252,246,.97)}
+html[data-theme=light] .hero-floating-label{background:rgba(255,255,255,.92)}
+html[data-theme=light] .contact-information,html[data-theme=light] .contact-form-container,html[data-theme=light] .review-card,html[data-theme=light] .background-wrapper,html[data-theme=light] .final-cta-content{background:#fff}
+html[data-theme=light] input,html[data-theme=light] textarea,html[data-theme=light] select{background:#fff!important;border-color:rgba(0,0,0,.2)!important;color:#1f1b14}
+html[data-theme=light] .x-calc select option{background:#fff;color:#1f1b14}
