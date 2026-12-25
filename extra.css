@@ -179,3 +179,5 @@ html:not([data-theme=light]) .site-header,html:not([data-theme=light]) .navigati
 .x-deal .x-deal-price{display:block;font-size:30px;color:#ffe2a6;margin:8px 0}
 .x-deal-ref{padding:12px;border:1px dashed #ff5fa2;border-radius:14px}
 .x-deal small{display:block;margin-top:14px;opacity:.75}
+
+.card-ask{display:inline-block;margin-top:12px;padding:10px 0;font-weight:600;text-decoration:underline;color:inherit;position:relative;z-index:2}

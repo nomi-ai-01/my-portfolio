@@ -164,3 +164,20 @@ if (/^[a-z0-9-]+$/i.test(ANALYTICS_CODE)) {
   gc.setAttribute("data-goatcounter", "https://" + ANALYTICS_CODE + ".goatcounter.com/count");
   document.head.appendChild(gc);
 }
+
+/* Har project card par WhatsApp button */
+document.querySelectorAll(".project-card").forEach(function (card) {
+  var title = card.querySelector("h3");
+  if (!title) return;
+  var name = title.textContent.trim();
+  var number = "923164387851";
+  var a = document.createElement("a");
+  a.className = "card-ask";
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.href = "https://wa.me/" + number + "?text=" + encodeURIComponent("Assalam o Alaikum, mujhe \"" + name + "\" jaisa project chahiye.");
+  function label() { a.textContent = document.documentElement.lang.indexOf("ur") === 0 ? "Aisa project chahiye?" : "Want one like this?"; }
+  label();
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  (title.parentElement || card).appendChild(a);
+});
