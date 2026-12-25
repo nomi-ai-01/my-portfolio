@@ -3,7 +3,10 @@
    0 ka matlab: website par "Price on WhatsApp" dikhega.
    ===================================================== */
 var PRICES = {
-  website: 25000,      // Website
+  website: 3000,       // Website
+  standard: 12000,     // Standard package
+  premium: 25000,      // Premium package
+  deal: 50000,         // Mega Deal package
   chatbot: 30000,      // WhatsApp chatbot
   assistant: 35000,    // AI assistant
   automation: 15000,   // n8n automation
@@ -14,7 +17,7 @@ var PRICES = {
   extraOrder: 3000,   // Add-on: WhatsApp order button
   extraSeo: 5000      // Add-on: basic SEO
 };
-var REFERRAL_PERCENT = 0; // Maslan 10. 0 = "pehle se tay hoga"
+var REFERRAL_PERCENT = 10; // Maslan 10. 0 = "pehle se tay hoga"
 
 (function () {
   "use strict";
@@ -53,6 +56,20 @@ var REFERRAL_PERCENT = 0; // Maslan 10. 0 = "pehle se tay hoga"
       if (!originals.has(el)) originals.set(el, el.innerHTML);
       el.innerHTML = lang === "ur" ? el.getAttribute("data-ur") : originals.get(el);
     });
+    /* Baqi tamam text aur placeholders (ur.js se) */
+    var D = window.UR_TEXT || {};
+    var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), node;
+    while ((node = walk.nextNode())) {
+      if (!originals.has(node)) originals.set(node, node.nodeValue);
+      var src = originals.get(node), key = src.trim();
+      var next = lang === "ur" && D.hasOwnProperty(key) ? src.replace(key, function () { return D[key]; }) : src;
+      if (node.nodeValue !== next) node.nodeValue = next;
+    }
+    $$("[placeholder]").forEach(function (el) {
+      if (!originals.has(el)) originals.set(el, el.placeholder);
+      var p = originals.get(el);
+      el.placeholder = lang === "ur" && D[p] ? D[p] : p;
+    });
   }
 
   /* Prices aur calculator */
@@ -61,7 +78,7 @@ var REFERRAL_PERCENT = 0; // Maslan 10. 0 = "pehle se tay hoga"
     $$("[data-price]").forEach(function (el) {
       var n = PRICES[el.getAttribute("data-price")];
       el.textContent = n > 0
-        ? (el.hasAttribute("data-monthly") ? money(n) + t(" per month", " har mahine") : t("From ", "Shuru ") + money(n))
+        ? el.hasAttribute("data-fixed") ? money(n) : (el.hasAttribute("data-monthly") ? money(n) + t(" per month", " har mahine") : t("From ", "Shuru ") + money(n)))
         : t("Price on WhatsApp", "Qeemat WhatsApp par");
     });
     var ref = $("#referral-rate");
@@ -135,16 +152,15 @@ var REFERRAL_PERCENT = 0; // Maslan 10. 0 = "pehle se tay hoga"
   refresh();
 })();
 
-/* 3D tilt */
-(function () {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  document.querySelectorAll(".project-card,.service-card,.skill-item,.x-box,.review-card,.hero-stat,.hero-image-frame").forEach(function (el) {
-    el.classList.add("tilt");
-    function reset() { el.style.rotate = ""; }
-    el.addEventListener("pointermove", function (e) {
-      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.rotate = (-y).toFixed(3) + " " + x.toFixed(3) + " 0 " + (Math.hypot(x, y) * 10).toFixed(1) + "deg";
-    });
-    ["pointerleave", "pointerup", "pointercancel"].forEach(function (n) { el.addEventListener(n, reset); });
-  });
-})();
+/* Cards ki 3D gehrai (sirf shadow, koi harkat nahi) */
+document.querySelectorAll(".project-card,.service-card,.skill-item,.x-box,.review-card,.hero-stat,.hero-image-frame").forEach(function (el) { el.classList.add("tilt"); });
+
+/* Visitor analytics (GoatCounter). goatcounter.com par free account bana kar apna code yahan likhein, maslan "nauman". Khali = band. */
+var ANALYTICS_CODE = "syednaumanali";
+if (/^[a-z0-9-]+$/i.test(ANALYTICS_CODE)) {
+  var gc = document.createElement("script");
+  gc.async = true;
+  gc.src = "https://gc.zgo.at/count.js";
+  gc.setAttribute("data-goatcounter", "https://" + ANALYTICS_CODE + ".goatcounter.com/count");
+  document.head.appendChild(gc);
+}

@@ -97,7 +97,7 @@ function initializePortfolio() {
 
   /* Active navigation link while scrolling */
   var navLinks = document.querySelectorAll(".nav-link");
-  var sections = document.querySelectorAll("#home, #about, #skills, #projects, #services, #reviews, #contact");
+  var sections = document.querySelectorAll("#home, #about, #skills, #projects, #services, #pricing, #reviews, #contact");
   function setActive(id) {
     navLinks.forEach(function (link) {
       var on = link.getAttribute("href") === "#" + id;

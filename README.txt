@@ -1,29 +1,22 @@
-NAUMAN PORTFOLIO — UPLOAD GUIDE
+NAUMAN PORTFOLIO (GitHub Pages)
 
 FILES
-- index.html
-- style.css
-- app.js
-- images/nauman-profile.jpg
-- images/nauman-logo.svg
-- files/Nauman-CV.pdf
+- index.html      Page ka saara content
+- style.css, premium.css, extra.css   Design
+- script.js       Menu, WhatsApp links, contact form, animations
+- extra.js        Prices, calculator, theme, zaban, preview, analytics
+- ur.js           Roman Urdu tarjuma
+- images/, files/Nauman-CV.pdf, favicon-32.png, apple-touch-icon.png
 
-GITHUB PAGES UPLOAD
-1. Open your existing GitHub repository.
-2. Replace the old index.html with this index.html.
-3. Upload style.css and app.js to the repository root (same level as index.html).
-4. Open the images folder and upload nauman-profile.jpg and nauman-logo.svg.
-5. Create a folder named files if it does not exist; upload Nauman-CV.pdf inside it.
-6. Keep any existing project images/assets if they are still used elsewhere.
-7. Commit changes and wait for GitHub Pages to publish.
+UPLOAD
+Zip ke "my-portfolio-main" folder ke ANDAR ki saari files repository ki root mein upload karein aur commit karein.
+Purani app.js repository se delete kar dein (ab istemal nahi hoti).
 
-IMPORTANT
-- This is a redesigned portfolio starter. Check the Ayesha Beauty Hub project URL in index.html and replace it if your actual store URL is different.
-- The WhatsApp form opens a pre-filled WhatsApp message; it does not save submissions on a server.
-- Chatbot, n8n and AI projects are labelled as concepts/workflow builds where a public demo has not been confirmed. Change labels only when you have a real working demo.
-- No date of birth or marital status is included.
-- The CV is rewritten in a professional layout from the details supplied in your CV image. Verify every employer/date/title before sending it to employers; dates were not visible in the supplied CV.
-
-UPDATE NOTES
-- New: premium.css (loaded after style.css), ORYVEX project card (#12), Browser Game Development service, favicon files, og-image.jpg.
-- Upload everything in this folder to the repository root, replacing old files. app.js and the old peek/stand/walk/think PNGs are no longer used.
+TABDEELI KAISE KAREIN
+- Qeemat: extra.js mein PRICES. Deal ki qeemat badlein to index.html mein "x-deal" ke andar 75,000, 25,000 aur WhatsApp message bhi badlein.
+- Package mein kya milega: index.html mein "Website packages" dhoondein. Urdu us ke data-ur mein hai.
+- Analytics: GoatCounter lag chuka hai: syednaumanali.goatcounter.com par visits dekhein.
+- Naya review: sirf asli client ka, index.html ke reviews-grid mein purane review-card ko copy karein. Screenshot images/ mein rakhein.
+- Naya English text likhein to us ka tarjuma ur.js mein add karein: "English": "Urdu". English badlein to ur.js ki key bhi badlein.
+- Contact form ki email copy Web3Forms se aati hai (key script.js mein).
+- Client reviews ke quotes Urdu mode mein bhi waise hi rehte hain.

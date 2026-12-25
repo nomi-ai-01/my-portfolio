@@ -136,3 +136,46 @@ html:not([data-theme=light]) main p{color:#e6e2da}
 html[data-theme=light] .hero-content h1 span{background:none!important;-webkit-background-clip:border-box;background-clip:border-box;color:#7a1f3d!important;text-shadow:0 1px 0 #fff,0 3px 8px rgba(122,31,61,.25)!important}
 html[data-theme=light] .project-image-link{box-shadow:inset 0 -3px 0 #c39a55}
 html[data-theme=light] .site-header{background:linear-gradient(180deg,#fffaf0,#f6e9d2);box-shadow:0 2px 0 #c39a55}
+
+/* Dark mode wallpaper */
+html{background:#101012}
+html:not([data-theme=light]) body,html:not([data-theme=light]) main .section,html:not([data-theme=light]) .site-footer{background:transparent}
+html:not([data-theme=light]) body::after{content:"";position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:linear-gradient(rgba(10,14,17,.62),rgba(10,14,17,.72)),url(images/bg-dark.webp) center/cover no-repeat}
+html:not([data-theme=light]) .section-heading{width:fit-content;max-width:100%;margin-inline:auto;padding:18px 30px;border-radius:22px;background:rgba(16,16,18,.9);box-shadow:0 0 0 1px rgba(217,173,104,.3),0 6px 0 rgba(122,90,45,.55)}
+html:not([data-theme=light]) .hero-content{padding:26px;border-radius:24px;background:rgba(16,16,18,.86);box-shadow:0 0 0 1px rgba(217,173,104,.25)}
+html:not([data-theme=light]) .contact-information,html:not([data-theme=light]) .contact-form-container,html:not([data-theme=light]) .background-wrapper,html:not([data-theme=light]) .final-cta-content,html:not([data-theme=light]) .about-content,html:not([data-theme=light]) .x-faq details{background-color:rgba(20,20,23,.94)}
+html:not([data-theme=light]) .site-footer{background:rgba(14,14,16,.94)}
+
+/* Scroll / touch par cards na hilein */
+.js .reveal,.js .reveal.reveal-visible{opacity:1;transform:none;transition:none}
+@media (hover:none){
+  .project-card:hover,.service-card:hover,.skill-item:hover,.review-card:hover,.contact-link:hover,.project-card:hover .project-image-link img,.skill-item:hover .orb{transform:none!important}
+  .project-card:hover::before,.service-card:hover::before{opacity:0}
+  .service-card:hover::after{transform:none}
+}
+
+/* Heading ke upar character, text ko na dhanpe */
+.buddy{bottom:100%}
+.has-buddy h2{margin-top:170px}
+@media(max-width:600px){.has-buddy h2{margin-top:130px}}
+
+/* Original brand icons */
+.service-icon img{width:30px;height:30px}
+.hero-actions .btn-outline::before{content:"";width:20px;height:20px;background:url(data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMjVEMzY2IiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+V2hhdHNBcHA8L3RpdGxlPjxwYXRoIGQ9Ik0xNy40NzIgMTQuMzgyYy0uMjk3LS4xNDktMS43NTgtLjg2Ny0yLjAzLS45NjctLjI3My0uMDk5LS40NzEtLjE0OC0uNjcuMTUtLjE5Ny4yOTctLjc2Ny45NjYtLjk0IDEuMTY0LS4xNzMuMTk5LS4zNDcuMjIzLS42NDQuMDc1LS4yOTctLjE1LTEuMjU1LS40NjMtMi4zOS0xLjQ3NS0uODgzLS43ODgtMS40OC0xLjc2MS0xLjY1My0yLjA1OS0uMTczLS4yOTctLjAxOC0uNDU4LjEzLS42MDYuMTM0LS4xMzMuMjk4LS4zNDcuNDQ2LS41Mi4xNDktLjE3NC4xOTgtLjI5OC4yOTgtLjQ5Ny4wOTktLjE5OC4wNS0uMzcxLS4wMjUtLjUyLS4wNzUtLjE0OS0uNjY5LTEuNjEyLS45MTYtMi4yMDctLjI0Mi0uNTc5LS40ODctLjUtLjY2OS0uNTEtLjE3My0uMDA4LS4zNzEtLjAxLS41Ny0uMDEtLjE5OCAwLS41Mi4wNzQtLjc5Mi4zNzItLjI3Mi4yOTctMS4wNCAxLjAxNi0xLjA0IDIuNDc5IDAgMS40NjIgMS4wNjUgMi44NzUgMS4yMTMgMy4wNzQuMTQ5LjE5OCAyLjA5NiAzLjIgNS4wNzcgNC40ODcuNzA5LjMwNiAxLjI2Mi40ODkgMS42OTQuNjI1LjcxMi4yMjcgMS4zNi4xOTUgMS44NzEuMTE4LjU3MS0uMDg1IDEuNzU4LS43MTkgMi4wMDYtMS40MTMuMjQ4LS42OTQuMjQ4LTEuMjg5LjE3My0xLjQxMy0uMDc0LS4xMjQtLjI3Mi0uMTk4LS41Ny0uMzQ3bS01LjQyMSA3LjQwM2gtLjAwNGE5Ljg3IDkuODcgMCAwMS01LjAzMS0xLjM3OGwtLjM2MS0uMjE0LTMuNzQxLjk4Mi45OTgtMy42NDgtLjIzNS0uMzc0YTkuODYgOS44NiAwIDAxLTEuNTEtNS4yNmMuMDAxLTUuNDUgNC40MzYtOS44ODQgOS44ODgtOS44ODQgMi42NCAwIDUuMTIyIDEuMDMgNi45ODggMi44OThhOS44MjUgOS44MjUgMCAwMTIuODkzIDYuOTk0Yy0uMDAzIDUuNDUtNC40MzcgOS44ODQtOS44ODUgOS44ODRtOC40MTMtMTguMjk3QTExLjgxNSAxMS44MTUgMCAwMDEyLjA1IDBDNS40OTUgMCAuMTYgNS4zMzUuMTU3IDExLjg5MmMwIDIuMDk2LjU0NyA0LjE0MiAxLjU4OCA1Ljk0NUwuMDU3IDI0bDYuMzA1LTEuNjU0YTExLjg4MiAxMS44ODIgMCAwMDUuNjgzIDEuNDQ4aC4wMDVjNi41NTQgMCAxMS44OS01LjMzNSAxMS44OTMtMTEuODkzYTExLjgyMSAxMS44MjEgMCAwMC0zLjQ4LTguNDEzWiIvPjwvc3ZnPg==) center/contain no-repeat}
+@media(max-width:600px){.hero-content h1{font-size:38px}}
+html:not([data-theme=light]) .site-header,html:not([data-theme=light]) .navigation{background:#0e0e10}
+
+/* Website packages + review button */
+.x-packs{margin-top:44px}.x-pack-title{text-align:center;margin-bottom:22px}.x-pack{margin:12px 0 18px;padding-left:20px;text-align:left}.x-pack li{margin:6px 0}.x-review-ask{text-align:center;margin-top:28px}
+
+/* Mega Deal */
+.x-deal{position:relative;max-width:640px;margin:48px auto 0;padding:44px 24px 28px;text-align:center;color:#f7f0e4;border:3px solid transparent;border-radius:30px;background:linear-gradient(160deg,#2a1650,#17121f 55%,#3a1230) padding-box,linear-gradient(120deg,#ffe2a6,#ff5fa2,#7c3aed,#ffe2a6) border-box;box-shadow:0 0 45px rgba(168,85,247,.45),0 10px 0 #2a1650}
+.x-deal h3{font-size:34px;color:#ffe2a6;margin:0 0 6px}
+.x-deal-badge{position:absolute;top:-17px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:8px 18px;border-radius:30px;font-weight:800;font-size:13px;color:#1b1304;background:linear-gradient(#ffe9b8,#d29b4b);box-shadow:0 4px 0 #7d551c}
+.x-deal ul{list-style:none;margin:20px 0;padding:0;text-align:left}
+.x-deal li{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:9px 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);font-size:14px}
+.x-deal li b{white-space:nowrap;color:#ffe2a6}
+.x-deal-was{opacity:.8;margin:0}
+.x-deal .x-deal-price{display:block;font-size:30px;color:#ffe2a6;margin:8px 0}
+.x-deal-ref{padding:12px;border:1px dashed #ff5fa2;border-radius:14px}
+.x-deal small{display:block;margin-top:14px;opacity:.75}
