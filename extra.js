@@ -3,16 +3,16 @@
    0 ka matlab: website par "Price on WhatsApp" dikhega.
    ===================================================== */
 var PRICES = {
-  website: 0,      // Website
-  chatbot: 0,      // WhatsApp chatbot
-  assistant: 0,    // AI assistant
-  automation: 0,   // n8n automation
-  facebook: 0,     // Facebook auto-posting
-  game: 0,         // Browser game
-  care: 0,         // Monthly care (har mahine)
-  extraLang: 0,    // Add-on: doosri zaban
-  extraOrder: 0,   // Add-on: WhatsApp order button
-  extraSeo: 0      // Add-on: basic SEO
+  website: 25000,      // Website
+  chatbot: 30000,      // WhatsApp chatbot
+  assistant: 35000,    // AI assistant
+  automation: 15000,   // n8n automation
+  facebook: 12000,     // Facebook auto-posting
+  game: 30000,         // Browser game
+  care: 3000,         // Monthly care (har mahine)
+  extraLang: 5000,    // Add-on: doosri zaban
+  extraOrder: 3000,   // Add-on: WhatsApp order button
+  extraSeo: 5000      // Add-on: basic SEO
 };
 var REFERRAL_PERCENT = 0; // Maslan 10. 0 = "pehle se tay hoga"
 
@@ -25,7 +25,7 @@ var REFERRAL_PERCENT = 0; // Maslan 10. 0 = "pehle se tay hoga"
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   var lang = get("lang") === "ur" ? "ur" : "en";
   function t(en, ur) { return lang === "ur" ? ur : en; }
-  function money(n) { return "PKR " + n.toLocaleString("en-US"); }
+  function money(n) { return "PKR " + n.toLocaleString("en-US") + " / $" + Math.round(n / 277); }
   function openWA(text) { window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer"); }
 
   /* Purane hisson ka Roman Urdu tarjuma */
@@ -133,4 +133,18 @@ var REFERRAL_PERCENT = 0; // Maslan 10. 0 = "pehle se tay hoga"
   function refresh() { applyLang(); showPrices(); langBtn.textContent = lang === "ur" ? "English" : "Urdu"; }
   langBtn.addEventListener("click", function () { lang = lang === "ur" ? "en" : "ur"; set("lang", lang); refresh(); });
   refresh();
+})();
+
+/* 3D tilt */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".project-card,.service-card,.skill-item,.x-box,.review-card,.hero-stat,.hero-image-frame").forEach(function (el) {
+    el.classList.add("tilt");
+    function reset() { el.style.rotate = ""; }
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.rotate = (-y).toFixed(3) + " " + x.toFixed(3) + " 0 " + (Math.hypot(x, y) * 10).toFixed(1) + "deg";
+    });
+    ["pointerleave", "pointerup", "pointercancel"].forEach(function (n) { el.addEventListener(n, reset); });
+  });
 })();
