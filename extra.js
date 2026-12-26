@@ -172,3 +172,20 @@ document.addEventListener("click", function (e) {
     window.goatcounter.count({ path: "whatsapp-click", title: "WhatsApp button", event: true });
   }
 }, true);
+
+/* Referral form: Google Sheet + WhatsApp. Apps Script ka web app link neeche likhein. */
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbzEFZhAAlF6spFn05UJAuTbzH5k04bp_WogjF9NwRhjvZuPzAnNsqMBC100RxMcZxxySQ/exec";
+(function () {
+  var f = document.getElementById("ref-form");
+  if (!f) return;
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = new URLSearchParams(new FormData(f)), status = document.getElementById("ref-status");
+    var base = document.querySelector('a[href*="wa.me/"]');
+    var number = base ? base.href.match(/wa\.me\/(\d+)/) : null;
+    var text = "Referral\nMy name: " + data.get("name") + "\nMy number: " + data.get("phone") + "\nFriend: " + data.get("friend") + "\nFriend number: " + data.get("friendPhone") + "\nNeeds: " + data.get("note");
+    if (number) window.open("https://wa.me/" + number[1] + "?text=" + encodeURIComponent(text), "_blank");
+    if (SHEET_URL) fetch(SHEET_URL, { method: "POST", mode: "no-cors", body: data }).catch(function () {});
+    status.textContent = "Please press Send in WhatsApp to complete your referral.";
+  });
+})();

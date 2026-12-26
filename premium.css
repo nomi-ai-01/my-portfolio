@@ -62,3 +62,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold)!important;box-s
 .review-shot{margin:auto auto 0;padding-top:0}.review-card blockquote+.review-shot{margin-top:auto}.review-card blockquote{margin-bottom:22px}.review-author{margin-top:20px}
 @media(max-width:980px){.reviews-grid{grid-template-columns:1fr;max-width:560px}}
 .x-time{margin:6px 0 10px;font-size:14px;color:var(--gold-light)}
+.ref-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin-inline:auto;padding:28px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-large)}
+.ref-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text-primary)}.ref-form b{color:#ff6b6b}
+.ref-form input:not([type=checkbox]){padding:13px;border:1px solid var(--border);border-radius:10px;background:var(--bg-secondary);color:var(--text-primary);font:inherit;min-width:0}
+.ref-form .ref-ok{grid-column:1/-1;flex-direction:row;align-items:center}.ref-form button,.ref-form #ref-status{grid-column:1/-1;justify-self:center}
+@media(max-width:620px){.ref-form{grid-template-columns:1fr;padding:20px}}
