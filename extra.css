@@ -179,11 +179,3 @@ html:not([data-theme=light]) .site-header,html:not([data-theme=light]) .navigati
 .x-deal .x-deal-price{display:block;font-size:30px;color:#ffe2a6;margin:8px 0}
 .x-deal-ref{padding:12px;border:1px dashed #ff5fa2;border-radius:14px}
 .x-deal small{display:block;margin-top:14px;opacity:.75}
-
-.card-ask{display:inline-block;margin-top:12px;padding:10px 0;font-weight:600;text-decoration:underline;color:inherit;position:relative;z-index:2}
-
-/* Mega Deal card dono themes mein dark hai, is liye text hamesha halka */
-.x-deal, .x-deal h3, .x-deal p, .x-deal li, .x-deal li span, .x-deal div:not(.btn) { color: #f6eefb !important; -webkit-text-fill-color: currentColor !important; }
-.x-deal h3, .x-deal [data-price], .x-deal li b, .x-deal li strong, .x-deal li > :last-child { color: #ffe0a0 !important; }
-.x-deal del, .x-deal s { color: #cdbfd6 !important; }
-.x-deal [class*="badge"], .x-deal [class*="tag"], .x-deal [class*="ribbon"] { color: #241300 !important; }

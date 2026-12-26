@@ -20,7 +20,7 @@ window.UR_TEXT = {
  "Technologies and platforms I use to build games, websites and automation.": "Wo tools jin se main games, websites aur automation banata hoon.",
  "SELECTED WORK": "CHUNA HUA KAAM",
  "My": "Mere",
- "Games first, then websites, AI apps and automation I've worked on.": "Pehle games, phir websites, AI apps aur automation.",
+ "My top 3 first, then games, websites, AI apps and automation.": "Pehle mere top 3, phir games, websites, AI apps aur automation.",
  "🔥 All": "🔥 Sab",
  "🌐 Websites": "🌐 Websites",
  "01 / BROWSER GAME": "01 / BROWSER GAME",
