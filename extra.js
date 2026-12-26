@@ -164,3 +164,11 @@ if (/^[a-z0-9-]+$/i.test(ANALYTICS_CODE)) {
   gc.setAttribute("data-goatcounter", "https://" + ANALYTICS_CODE + ".goatcounter.com/count");
   document.head.appendChild(gc);
 }
+
+/* WhatsApp button clicks GoatCounter mein ginein */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest('.whatsapp-link, a[href*="wa.me"], a[href*="whatsapp.com"]');
+  if (a && window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: "whatsapp-click", title: "WhatsApp button", event: true });
+  }
+}, true);
