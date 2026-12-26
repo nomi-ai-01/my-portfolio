@@ -180,6 +180,10 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbwNW_C6g5VIPjDjCs8rraX-
   if (!f) return;
   f.addEventListener("submit", function (e) {
     e.preventDefault();
+    var btn = f.querySelector("button[type=submit]");
+    if (btn.disabled) return;
+    btn.disabled = true;
+    setTimeout(function () { btn.disabled = false; }, 6000);
     var data = new URLSearchParams(new FormData(f)), status = document.getElementById("ref-status");
     var base = document.querySelector('a[href*="wa.me/"]');
     var number = base ? base.href.match(/wa\.me\/(\d+)/) : null;
