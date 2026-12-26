@@ -174,7 +174,7 @@ document.addEventListener("click", function (e) {
 }, true);
 
 /* Referral form: Google Sheet + WhatsApp. Apps Script ka web app link neeche likhein. */
-var SHEET_URL = "https://script.google.com/macros/s/AKfycbzEFZhAAlF6spFn05UJAuTbzH5k04bp_WogjF9NwRhjvZuPzAnNsqMBC100RxMcZxxySQ/exec";
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbwNW_C6g5VIPjDjCs8rraX-7CafXJnU7tzmdE6PbdMoes9UjGJocxHK2YEIL-RUZ31Y3Q/exec";
 (function () {
   var f = document.getElementById("ref-form");
   if (!f) return;
