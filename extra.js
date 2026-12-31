@@ -82,17 +82,17 @@ var REFERRAL_PERCENT = 10; // Maslan 10. 0 = "pehle se tay hoga"
         : was(k) + (el.hasAttribute("data-fixed") ? money(n) : el.hasAttribute("data-monthly") ? money(n) + t(" per month", " har mahine") : t("From ", "Shuru ") + money(n));
     });
     var ref = $("#referral-rate");
-    ref.textContent = REFERRAL_PERCENT > 0
+    if (ref) ref.textContent = REFERRAL_PERCENT > 0
       ? t("You get " + REFERRAL_PERCENT + "% of the first paid project.", "Pehle paid project ka " + REFERRAL_PERCENT + "% aap ka.")
       : t("The commission is agreed on WhatsApp before you introduce anyone.", "Commission client milwane se pehle WhatsApp par tay hota hai.");
     total();
   }
   /* Calculator: har cheez ka button */
   var DESC = {
-    website: ["All your information on one page", "Saari maloomat aik page par"],
-    standard: ["For example Home, About, Services, Contact", "Maslan Home, About, Services, Contact"],
-    wide: ["For a bigger business with many services", "Barray karobar aur zyada services ke liye"],
-    premium: ["Customers pick items in a cart and order on WhatsApp", "Customer cheezein cart mein daal kar WhatsApp par order karta hai"],
+    website: ["All your information on one page. Free: Google map", "Saari maloomat aik page par. Free: Google map"],
+    standard: ["For example Home, About, Services, Contact. Free: 1 month care", "Maslan Home, About, Services, Contact. Free: 1 mahina care"],
+    wide: ["For a bigger business with many services. Free: 1 month care", "Barray karobar aur zyada services ke liye. Free: 1 mahina care"],
+    premium: ["Customers pick items in a cart and order on WhatsApp. Free: payment QR and 1 month care", "Customer cheezein cart mein daal kar WhatsApp par order karta hai. Free: payment QR aur 1 mahina care"],
     chatbot: ["Replies to customers and takes orders by itself", "Customer ko khud jawab deta aur order leta hai"],
     assistant: ["A smart chat helper that answers questions", "Samajhdar chat madadgar jo sawalon ke jawab deta hai"],
     automation: ["Repeated daily work runs by itself", "Roz ka dohraya jane wala kaam khud hota hai"],
@@ -285,4 +285,18 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbwNW_C6g5VIPjDjCs8rraX-
   document.querySelectorAll("[data-open]").forEach(function (b) {
     b.addEventListener("click", function () { document.getElementById(b.getAttribute("data-open")).showModal(); });
   });
+})();
+
+/* Band sections: link ya button dabane par khulen */
+(function () {
+  function openFor(hash) {
+    var el = hash.length > 1 && document.getElementById(hash.slice(1));
+    var d = el && el.querySelector("details.x-fold");
+    if (d) d.open = true;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openFor(a.getAttribute("href"));
+  }, true);
+  openFor(location.hash);
 })();
