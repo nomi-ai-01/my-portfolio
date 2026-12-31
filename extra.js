@@ -2,20 +2,17 @@
    APNI PRICES YAHAN LIKHEIN (sirf number, PKR mein).
    0 ka matlab: website par "Price on WhatsApp" dikhega.
    ===================================================== */
-var PRICES = {
-  website: 3000,       // Website
-  standard: 12000,     // Standard package
-  premium: 25000,      // Premium package
-  deal: 50000,         // Mega Deal package
-  chatbot: 30000,      // WhatsApp chatbot
-  assistant: 35000,    // AI assistant
-  automation: 15000,   // n8n automation
-  facebook: 12000,     // Facebook auto-posting
-  game: 30000,         // Browser game
-  care: 3000,         // Monthly care (har mahine)
-  extraLang: 5000,    // Add-on: doosri zaban
-  extraOrder: 3000,   // Add-on: WhatsApp order button
-  extraSeo: 5000      // Add-on: basic SEO
+var PRICES = {   // offer qeemat
+  website: 3000, standard: 12000, wide: 22000, premium: 25000,
+  chatbot: 30000, assistant: 35000, automation: 15000, facebook: 12000, game: 30000,
+  combo: 37000, deal: 50000, growth: 100000, complete: 150000, care: 3000,
+  page: 2000, extraLang: 5000, extraOrder: 3000, extraSeo: 5000, qr: 2000, section: 1500
+};
+// Kati hui (asal) qeemat
+var REGULAR = {
+  website: 5000, standard: 15000, wide: 28000, premium: 32000,
+  chatbot: 35000, assistant: 45000, automation: 18000, facebook: 15000, game: 40000,
+  page: 2500, extraLang: 7000, extraOrder: 4000, extraSeo: 7000, qr: 3000, section: 2000
 };
 var REFERRAL_PERCENT = 10; // Maslan 10. 0 = "pehle se tay hoga"
 
@@ -73,13 +70,16 @@ var REFERRAL_PERCENT = 10; // Maslan 10. 0 = "pehle se tay hoga"
   }
 
   /* Prices aur calculator */
-  var service = $("#calc-service");
+  
+  var live = true;
+  function price(k) { return live ? PRICES[k] : (k === "care" ? PRICES.care : REGULAR[k]); }
+  function was(k) { return live && REGULAR[k] ? "<s class=\"x-was\">PKR " + REGULAR[k].toLocaleString("en-US") + "</s> " : ""; }
   function showPrices() {
+    $$(".x-offer").forEach(function (el) { el.hidden = !live; });
     $$("[data-price]").forEach(function (el) {
-      var n = PRICES[el.getAttribute("data-price")];
-      el.textContent = n > 0
-        ? el.hasAttribute("data-fixed") ? money(n) : (el.hasAttribute("data-monthly") ? money(n) + t(" per month", " har mahine") : t("From ", "Shuru ") + money(n))
-        : t("Price on WhatsApp", "Qeemat WhatsApp par");
+      var k = el.getAttribute("data-price"), n = price(k);
+      el.innerHTML = !n ? t("Price on WhatsApp", "Qeemat WhatsApp par")
+        : was(k) + (el.hasAttribute("data-fixed") ? money(n) : el.hasAttribute("data-monthly") ? money(n) + t(" per month", " har mahine") : t("From ", "Shuru ") + money(n));
     });
     var ref = $("#referral-rate");
     ref.textContent = REFERRAL_PERCENT > 0
@@ -87,21 +87,102 @@ var REFERRAL_PERCENT = 10; // Maslan 10. 0 = "pehle se tay hoga"
       : t("The commission is agreed on WhatsApp before you introduce anyone.", "Commission client milwane se pehle WhatsApp par tay hota hai.");
     total();
   }
-  function total() {
-    var keys = [service.value].concat($$(".calc-extra:checked").map(function (c) { return c.value; }));
-    var sum = 0, missing = false;
-    keys.forEach(function (k) { if (PRICES[k] > 0) sum += PRICES[k]; else missing = true; });
-    $("#calc-total").textContent = missing
-      ? t("Send your selection to get a price.", "Qeemat ke liye apni pasand bhejein.")
-      : t("Estimated starting price: ", "Andazan shuru qeemat: ") + money(sum);
-  }
-  service.addEventListener("change", total);
-  $$(".calc-extra").forEach(function (c) { c.addEventListener("change", total); });
-  $("#calc-send").addEventListener("click", function () {
-    var extras = $$(".calc-extra:checked").map(function (c) { return c.parentNode.textContent.trim(); });
-    openWA("Hello Nauman!\nService: " + service.options[service.selectedIndex].text +
-      "\nExtras: " + (extras.join(", ") || "-") + "\n" + $("#calc-total").textContent);
+  /* Calculator: har cheez ka button */
+  var DESC = {
+    website: ["All your information on one page", "Saari maloomat aik page par"],
+    standard: ["For example Home, About, Services, Contact", "Maslan Home, About, Services, Contact"],
+    wide: ["For a bigger business with many services", "Barray karobar aur zyada services ke liye"],
+    premium: ["Customers pick items in a cart and order on WhatsApp", "Customer cheezein cart mein daal kar WhatsApp par order karta hai"],
+    chatbot: ["Replies to customers and takes orders by itself", "Customer ko khud jawab deta aur order leta hai"],
+    assistant: ["A smart chat helper that answers questions", "Samajhdar chat madadgar jo sawalon ke jawab deta hai"],
+    automation: ["Repeated daily work runs by itself", "Roz ka dohraya jane wala kaam khud hota hai"],
+    facebook: ["A post with text and picture goes up daily", "Roz likhai aur tasveer wali post khud lagti hai"],
+    game: ["A game that opens from a link, no install", "Link se khulne wali game, install ki zaroorat nahi"],
+    extraLang: ["Your website in two languages, such as English and Urdu", "Website do zabanon mein, maslan English aur Urdu"],
+    extraOrder: ["One tap opens WhatsApp to order", "Button dabate hi order ke liye WhatsApp khulta hai"],
+    extraSeo: ["Helps Google find your website; ranking is not guaranteed", "Google ko website dhoondne mein madad; ranking ki guarantee nahi"],
+    qr: ["JazzCash or Raast QR shown on your website", "Website par JazzCash ya Raast QR"],
+    section: ["Adds a photo gallery, video or map", "Photo gallery, video ya map lagana"],
+    page: ["One more page in your website", "Website mein aik aur page"],
+    care: ["Links and forms checked, small problems fixed", "Links aur forms check, chhote masle theek"],
+    care6: ["The same care for six months", "Yahi dekh bhaal chhe mahine"],
+    combo: ["5 page website and WhatsApp bot together", "5 page website aur WhatsApp bot aik saath"],
+    deal: ["Online order website, bot, Facebook posting and Google setup", "Order website, bot, Facebook posting aur Google setup"],
+    growth: ["Launch deal items plus AI assistant and 3 months care", "Launch wali cheezein, AI assistant aur 3 mahine care"],
+    complete: ["Growth items plus automatic work, a game and 6 months care", "Growth wali cheezein, automatic kaam, game aur 6 mahine care"],
+  };
+  var GROUPS = [
+    ["site", "Website", [["website","1 page website"],["standard","2–5 page website"],["wide","6–10 page website"],["premium","Online order website"]]],
+    ["more", "Other services", [["chatbot","WhatsApp auto-reply bot"],["assistant","AI assistant"],["automation","Automatic work (n8n)"],["facebook","Facebook auto-posting"],["game","Browser game"]]],
+    ["add", "Website add-ons", [["extraLang","Second language"],["extraOrder","WhatsApp order button"],["extraSeo","Google setup (SEO)"],["qr","Payment QR"],["section","Extra section"],["page","Extra page"]]],
+    ["care", "Website care", [["care","Care for 1 month"],["care6","Care for 6 months"]]],
+    ["deal", "Deals", [["combo","Website + bot deal"],["deal","Business Launch deal"],["growth","Business Growth deal"],["complete","Complete Digital deal"]]]
+  ];
+  var INCLUDED = { standard: ["extraSeo","care"], wide: ["extraSeo","care"], premium: ["extraLang","extraOrder","qr","care"] };
+  PRICES.care6 = 15000;
+  var picked = {}, pageCount = 0, summary = "", box = $("#calc-groups"), btns = {}, names = {}, group = {};
+  function rs(n) { return "PKR " + n.toLocaleString("en-US"); }
+  GROUPS.forEach(function (g) {
+    var h = document.createElement("h4"), wrap = document.createElement("div");
+    h.textContent = g[1]; wrap.className = "x-chips"; box.appendChild(h); box.appendChild(wrap);
+    g[2].forEach(function (it) {
+      var b = document.createElement("button");
+      b.type = "button"; b.dataset.key = it[0]; names[it[0]] = it[1]; group[it[0]] = g[0]; btns[it[0]] = b;
+      b.addEventListener("click", function () { tap(it[0]); });
+      wrap.appendChild(b);
+    });
   });
+  var minus = document.createElement("button");
+  minus.type = "button"; minus.className = "x-minus"; minus.textContent = "− Remove one page";
+  minus.addEventListener("click", function () { pageCount--; total(); });
+  btns.page.parentNode.appendChild(minus);
+  function drop(list) { Object.keys(picked).forEach(function (k) { if (list.indexOf(group[k]) > -1) delete picked[k]; }); }
+  function tap(k) {
+    var g = group[k], on = !picked[k];
+    if (k === "page") pageCount = Math.min(20, pageCount + 1);
+    else {
+      if (on && g === "deal") { picked = {}; pageCount = 0; }
+      else if (on) { drop(["deal"]); if (g === "site" || g === "care") drop([g]); }
+      if (on) picked[k] = true; else delete picked[k];
+    }
+    total();
+  }
+  function total() {
+    var site = Object.keys(picked).filter(function (k) { return group[k] === "site"; })[0];
+    if (!site) { drop(["add"]); pageCount = 0; }
+    var inc = INCLUDED[site] || [], rows = [], sum = 0;
+    Object.keys(btns).forEach(function (k) {
+      if (!btns[k].dataset.key) return;
+      var free = inc.indexOf(k) > -1;
+      if (free) delete picked[k];
+      btns[k].disabled = free || (group[k] === "add" && !site);
+      var on = k === "page" ? pageCount > 0 : !!picked[k];
+      btns[k].setAttribute("aria-pressed", String(on));
+      btns[k].innerHTML = "<span>" + names[k] + (k === "page" && pageCount ? " × " + pageCount : "") + "</span><b>" + (free ? "Included" : rs(price(k))) + "</b><small>" + t(DESC[k][0], DESC[k][1]) + "</small>";
+      if (on) {
+        var v = k === "page" ? pageCount * price(k) : price(k);
+        sum += v;
+        rows.push((group[k] === "care" ? "Care, " : "") + names[k] + (k === "page" ? " × " + pageCount : "") + ": " + rs(v));
+      }
+    });
+    minus.hidden = !pageCount;
+    $("#calc-lines").innerHTML = rows.map(function (l) { return "<li>" + l + "</li>"; }).join("");
+    $("#calc-total").textContent = sum ? t("Estimated total: ", "Andazan total: ") + money(sum) : t("Tap any item to see its price.", "Qeemat dekhne ke liye koi bhi cheez dabayein.");
+    $("#calc-send").disabled = !sum;
+    summary = rows.join("\n") + "\n" + $("#calc-total").textContent;
+  }
+  $("#calc-clear").addEventListener("click", function () { picked = {}; pageCount = 0; total(); });
+  $("#calc-send").addEventListener("click", function () { openWA("Hello Nauman!\n" + summary); });
+
+  function listDetails() {
+    $$(".x-rates b[data-price]").forEach(function (b) {
+      var li = b.parentNode, d = li.querySelector("small") || li.appendChild(document.createElement("small"));
+      var x = DESC[b.getAttribute("data-price")];
+      if (x) d.textContent = t(x[0], x[1]);
+    });
+  }
+  $("#lang-toggle").addEventListener("click", function () { setTimeout(function () { total(); listDetails(); }); });
+  setTimeout(function () { total(); listDetails(); });
 
   /* Live preview */
   var modal = $("#preview-modal"), stage = $(".x-stage", modal), frame = $("iframe", modal), device = "mobile";
