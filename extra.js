@@ -274,3 +274,15 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbwNW_C6g5VIPjDjCs8rraX-
     status.textContent = "Please press Send in WhatsApp to complete your referral.";
   });
 })();
+
+/* Estimate price aur Terms / Privacy */
+(function () {
+  var box = document.getElementById("calc-box");
+  document.querySelectorAll('a[href="#calculator"]').forEach(function (a) {
+    a.addEventListener("click", function () { box.open = true; });
+  });
+  if (location.hash === "#calculator") box.open = true;
+  document.querySelectorAll("[data-open]").forEach(function (b) {
+    b.addEventListener("click", function () { document.getElementById(b.getAttribute("data-open")).showModal(); });
+  });
+})();
