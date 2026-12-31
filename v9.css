@@ -1,0 +1,17 @@
+#pricing .x-box.x-calc{border-radius:24px;padding:24px 18px;overflow:visible}
+#pricing .x-box.x-calc::before{display:none}
+#services-box>summary{display:none}
+#services,#deals{padding-block:48px}
+.nav-container .x-tools{position:static;display:flex;gap:6px;flex:none}
+.nav-container .x-tools button{min-height:40px;padding:0 12px}
+@media(max-width:600px){.nav-container .cv-button,.brand-text small{display:none}}
+.projects-grid.x-limit .x-extra{display:none!important}
+#more-projects{margin-top:30px}
+.x-skill{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:26px;text-align:center}
+.x-skill h3{font-family:var(--font-heading);font-size:28px;margin-bottom:8px}
+.x-group{width:100%;margin-top:12px}
+.x-group summary{cursor:pointer;padding:12px;border:1px solid var(--border);border-radius:14px;text-align:center}
+.x-group summary h4{display:inline;margin:0}
+.x-ref{text-align:center}.x-ref>form{text-align:left;margin-top:24px}
+.hero-content h1 span{display:block;font-size:.78em}
+@media(max-width:600px){.section{padding-block:40px}.buddy{display:none!important}.services-grid .service-card{padding:20px}.service-card .service-icon{margin-bottom:8px}}

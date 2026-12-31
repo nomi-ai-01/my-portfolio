@@ -167,7 +167,7 @@ var REFERRAL_PERCENT = 10; // Maslan 10. 0 = "pehle se tay hoga"
     });
     minus.hidden = !pageCount;
     $("#calc-lines").innerHTML = rows.map(function (l) { return "<li>" + l + "</li>"; }).join("");
-    $("#calc-total").textContent = sum ? t("Estimated total: ", "Andazan total: ") + money(sum) : t("Tap any item to see its price.", "Qeemat dekhne ke liye koi bhi cheez dabayein.");
+    $("#calc-total").textContent = sum ? t("Estimated total: ", "Andazan total: ") + money(sum) : t("", "" && " dabayein.");
     $("#calc-send").disabled = !sum;
     summary = rows.join("\n") + "\n" + $("#calc-total").textContent;
   }
