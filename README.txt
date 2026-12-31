@@ -10,7 +10,7 @@ FILES
 
 UPLOAD
 Zip ke "my-portfolio-main" folder ke ANDAR ki saari files repository ki root mein upload karein aur commit karein.
-Purani app.js repository se delete kar dein (ab istemal nahi hoti).
+Repository se purani app.js aur files/dummy.txt delete kar dein.
 
 TABDEELI KAISE KAREIN
 - Qeemat: extra.js mein PRICES. Deal ki qeemat badlein to index.html mein "x-deal" ke andar 75,000, 25,000 aur WhatsApp message bhi badlein.

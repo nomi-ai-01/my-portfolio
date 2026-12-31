@@ -262,3 +262,10 @@ html[data-theme="light"] .x-legal{background:#fff;color:#3a1c26}
 @media(max-width:700px){.projects-grid{display:grid!important;align-items:stretch}.projects-grid>.project-card{width:auto!important;max-width:none!important;min-width:0;margin:0!important;flex:none!important}}
 @media(max-width:700px){.project-card:not([data-featured]) .project-link{padding:8px 6px!important;text-align:center;justify-content:center;align-self:stretch}}
 .hero-actions a[href="#services"]::before,.hero-actions a[href="#deals"]::before{display:none!important;content:none!important}.hero-actions a[href="#services"] svg,.hero-actions a[href="#deals"] svg{display:none}.x-from{margin-bottom:14px}
+
+/* Website packages */
+.x-packs{margin:26px 0}
+.x-pack ul{list-style:none;padding:0;margin:0 0 18px;color:var(--pc-text)}
+.x-pack li{padding:6px 0}
+.review-card .review-shot{max-width:100%}
+.review-card>a{display:block;margin-top:auto}
