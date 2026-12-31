@@ -269,3 +269,4 @@ html[data-theme="light"] .x-legal{background:#fff;color:#3a1c26}
 .x-pack li{padding:6px 0}
 .review-card .review-shot{max-width:100%}
 .review-card>a{display:block;margin-top:auto}
+.x-video video{display:block;width:100%;max-width:270px;height:auto;margin:12px auto;border-radius:14px;border:1px solid var(--border)}
