@@ -15,3 +15,19 @@
 .x-ref{text-align:center}.x-ref>form{text-align:left;margin-top:24px}
 .hero-content h1 span{display:block;font-size:.78em}
 @media(max-width:600px){.section{padding-block:40px}.buddy{display:none!important}.services-grid .service-card{padding:20px}.service-card .service-icon{margin-bottom:8px}}
+.review-card .review-shot{display:block;width:100%;max-width:260px;height:300px;object-fit:contain;margin:16px auto}
+@media(min-width:700px){
+.projects-grid .project-card[data-featured]{grid-column:1/-1;max-width:none;width:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.projects-grid .project-card[data-featured][hidden]{display:none}
+.projects-grid .project-card[data-featured] .project-image-link{height:100%!important;min-height:300px}
+.projects-grid .project-card[data-featured] img{width:100%;height:100%;object-fit:contain}
+}
+@media(min-width:769px) and (max-width:1200px){
+.nav-container{width:100%;max-width:100%;padding-inline:12px;gap:8px}
+.primary-navigation,#primary-navigation{gap:0}
+#primary-navigation .nav-link{padding:8px 6px;font-size:13px}
+.nav-container .x-tools button{min-height:36px;padding:0 9px}
+.nav-container .cv-button{padding:8px 12px;font-size:12px;white-space:nowrap}
+.brand-text small{display:none}
+}
+@media(min-width:900px){#reviews .reviews-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:100%;gap:16px}#reviews .review-card{padding:20px;width:100%}#reviews .review-card blockquote{font-size:1rem}}
