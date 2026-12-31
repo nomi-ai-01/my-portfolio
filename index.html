@@ -173,5 +173,70 @@ document.querySelectorAll('.filters button').forEach(function(b){b.addEventListe
   document.querySelectorAll('.project-card').forEach(function(c){c.hidden=f!=='all'&&c.dataset.cat!==f;c.classList.add('reveal-visible')});
 });});
 </script>
-<script src="v9.js"></script></body>
+<script src="v9.js"></script><script>
+/* Tab par wapas aane par Home se shuru */
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState!=='visible')return;
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+});
+</script>
+<style>
+.greeting{margin:0 0 8px;font-weight:600;color:var(--gold-light)}
+html[data-theme=light] .greeting{color:#5a1830}
+.welcome{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:999;display:flex;align-items:center;gap:12px;max-width:calc(100% - 100px);padding:10px 10px 10px 18px;border:1px solid var(--gold);border-radius:14px;background:var(--bg-card);color:var(--text-primary);box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:14px}
+.welcome button{border:0;background:none;color:inherit;font-size:20px;cursor:pointer;padding:4px 8px}
+</style>
+<script>
+(function(){
+  function store(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
+
+  /* 1. Time ke hisaab se greeting */
+  var title=document.getElementById('hero-title');
+  if(title){
+    var h=new Date().getHours();
+    var g=h>=5&&h<12?['Good morning','Subah bakhair']:h>=12&&h<17?['Good afternoon','Dopahar bakhair']:['Good evening','Shaam bakhair'];
+    var p=document.createElement('p');p.className='greeting';p.textContent=g[0];p.setAttribute('data-ur',g[1]);
+    title.parentNode.insertBefore(p,title.parentNode.firstChild);
+  }
+
+  /* 2. Tab chhorne par video pause, wapas nazar aane par resume */
+  var paused=[],watcher=new IntersectionObserver(function(list){
+    list.forEach(function(e){if(e.isIntersecting&&!document.hidden){watcher.unobserve(e.target);e.target.play().catch(function(){})}});
+  },{threshold:.5});
+
+  /* 3. Welcome back popup: 30 second se zyada bahar rehne par, ek dafa */
+  var leftAt=0;
+  function welcome(){
+    var ur=document.documentElement.lang==='ur-Latn';
+    var box=document.createElement('div');box.className='welcome';box.setAttribute('role','status');
+    var text=document.createElement('span');text.textContent=ur?'Wapas aane ka shukriya':'Welcome back';
+    var x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',ur?'Band karein':'Close');
+    x.onclick=function(){box.remove()};
+    box.appendChild(text);box.appendChild(x);document.body.appendChild(box);
+    setTimeout(function(){box.remove()},4000);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){
+      leftAt=Date.now();
+      document.querySelectorAll('video').forEach(function(v){
+        watcher.unobserve(v);
+        if(!v.paused){v.pause();if(paused.indexOf(v)<0)paused.push(v)}
+      });
+    }else{
+      paused.splice(0).forEach(function(v){watcher.observe(v)});
+      if(leftAt&&Date.now()-leftAt>=30000&&!store('welcomed')){store('welcomed','1');welcome()}
+    }
+  });
+
+  /* 4. Refresh ke baad wahin se shuru */
+  var nav=performance.getEntriesByType('navigation')[0],y=+store('scrollY');
+  window.addEventListener('pagehide',function(){store('scrollY',String(window.scrollY))});
+  if(nav&&nav.type==='reload'&&y){
+    history.scrollRestoration='manual';
+    window.addEventListener('load',function(){window.scrollTo({top:y,behavior:'instant'})});
+  }else{history.scrollRestoration='auto'}
+})();
+</script>
+</body>
 </html>
