@@ -238,5 +238,14 @@ html[data-theme=light] .greeting{color:#5a1830}
   }else{history.scrollRestoration='auto'}
 })();
 </script>
+<style>
+.hero-image-frame.has-avatar{position:relative}
+.avatar-world{position:absolute;left:0;top:0;width:100%;height:0;overflow-x:clip;overflow-y:visible;z-index:40;pointer-events:none}
+.avatar-front{position:absolute;z-index:41;white-space:pre;pointer-events:none}
+.avatar-close{position:fixed;left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:42;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-size:18px;cursor:pointer;opacity:.8}
+@media print{.avatar-world,.avatar-close,.avatar-front{display:none}}
+.avatar-canvas{position:absolute;left:0;top:0;pointer-events:none}
+</style>
+<script src="avatar/avatar.js" defer></script>
 </body>
 </html>
