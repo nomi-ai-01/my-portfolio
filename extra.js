@@ -3,16 +3,16 @@
    0 ka matlab: website par "Price on WhatsApp" dikhega.
    ===================================================== */
 var PRICES = {   // offer qeemat
-  website: 3000, standard: 12000, wide: 22000, premium: 25000,
+  website: 15000, standard: 25000, wide: 45000, premium: 65000,
   chatbot: 30000, assistant: 35000, automation: 15000, facebook: 12000, game: 30000,
-  combo: 37000, deal: 50000, growth: 100000, complete: 150000, care: 3000,
-  page: 2000, extraLang: 5000, extraOrder: 3000, extraSeo: 5000, qr: 2000, section: 1500
+  combo: 48000, deal: 90000, growth: 135000, complete: 185000, care: 3000,
+  page: 2500, extraLang: 5000, extraOrder: 3000, extraSeo: 5000, qr: 2000, section: 1500
 };
 // Kati hui (asal) qeemat
 var REGULAR = {
-  website: 5000, standard: 15000, wide: 28000, premium: 32000,
+  website: 20000, standard: 32000, wide: 55000, premium: 80000,
   chatbot: 35000, assistant: 45000, automation: 18000, facebook: 15000, game: 40000,
-  page: 2500, extraLang: 7000, extraOrder: 4000, extraSeo: 7000, qr: 3000, section: 2000
+  page: 3000, extraLang: 7000, extraOrder: 4000, extraSeo: 7000, qr: 3000, section: 2000
 };
 var REFERRAL_PERCENT = 10; // Maslan 10. 0 = "pehle se tay hoga"
 
