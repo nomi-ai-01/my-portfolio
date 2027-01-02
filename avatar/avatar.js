@@ -23,7 +23,7 @@
     var cam=new THREE.OrthographicCamera(-HALF,HALF,TOP,-BOT,.1,20);cam.position.set(0,0,5);
 
     var loader=new THREE.GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
-    loader.load(base+'avatar.glb',function(gltf){
+    loader.load(base+'avatar.glb?v=7',function(gltf){
       var model=gltf.scene;
       /* golden suit: studio jaisi roshni ka aks (shine) aur halka glitter */
       var glitter={value:0},studio=new THREE.Scene();
@@ -48,10 +48,10 @@
         mat.needsUpdate=true;
       });
       scene.add(model);
-      var mixer=new THREE.AnimationMixer(model),acts={},current=null,clip='',loops={Idle:1,Walk:1,Run:1,Sit:1};
+      var mixer=new THREE.AnimationMixer(model),acts={},current=null,clip='',loops={Idle:1,Walk:1,Run:1,Sit:1,Carry:1,Climb:1,Hang:1};
       gltf.animations.forEach(function(c){var a=mixer.clipAction(c);acts[c.name]=a;
         if(!loops[c.name]){a.setLoop(THREE.LoopOnce);a.clampWhenFinished=true}
-        if(c.name==='Sit')a.setLoop(THREE.LoopPingPong)});
+        if(c.name==='Sit'||c.name==='Hang')a.setLoop(THREE.LoopPingPong)});
       function play(n){
         var a=acts[n];if(!a)return;
         if(current===a){if(!loops[n])a.reset().play();return}
@@ -70,7 +70,10 @@
       var hy=[];sample('Jump',function(t){hips.getWorldPosition(v3);hy.push([t,v3.y])});
       var stand=hy[0][1],up=hy.filter(function(p){return p[1]>stand+.04});if(up.length){air={from:up[0][0]-.1,to:up[up.length-1][0]+.1}}
       sample('Sit',function(t){if(t<.05){hips.getWorldPosition(v3);seat=v3.y-.075}});
-      var hand=model.getObjectByName('RightHand');
+      var hands=[model.getObjectByName('LeftHand'),model.getObjectByName('RightHand')],w3=new THREE.Vector3(),mid=new THREE.Vector3();
+      function handsAt(){model.updateMatrixWorld(true);hands[0].getWorldPosition(mid);hands[1].getWorldPosition(w3);return mid.add(w3).multiplyScalar(.5)}
+      /* uthane wali recording mein haath sab se neeche kab hote hain */
+      var lift={t:1,y:9};model.rotation.y=Math.PI/2;sample('PickUp',function(t){var y=handsAt().y;if(y<lift.y)lift={t:t,y:y}});model.rotation.y=0;
       mixer.stopAllAction();current=null;
 
       var holder=document.createElement('div');holder.className='avatar-world';holder.appendChild(canvas);document.body.appendChild(holder);
@@ -85,8 +88,10 @@
       /* px,py: page par pairon ki jagah. drop: baithte waqt pair lafz se neeche latakte hain */
       var px=0,py=0,drop=0,wantDrop=0,yaw=0,wantYaw=0,time=0,queue=[],step=null,running=false,lastScroll=0,nextAt=4,scrolled=false;
       function draw(){
-        canvas.style.transform='translate('+(px-HALF*ppu)+'px,'+(py+drop-TOP*ppu)+'px)';
-        model.rotation.y=yaw;renderer.render(scene,cam);
+        model.rotation.y=yaw;
+        var turnBy=0;
+        if(anchor){var m=handsAt();px=anchor.x-m.x*ppu;py=anchor.y+m.y*ppu-drop;turnBy=anchor.a;canvas.style.transformOrigin=((HALF+m.x)*ppu)+'px '+((TOP-m.y)*ppu)+'px'}
+        canvas.style.transform='translate('+(px-HALF*ppu)+'px,'+(py+drop-TOP*ppu)+'px) rotate('+turnBy+'deg)';renderer.render(scene,cam);
       }
       function face(dx){wantYaw=dx===0?0:(dx>0?1:-1)*Math.PI/2}
       function floorY(){return scrollY+innerHeight-10}
@@ -107,6 +112,7 @@
 
       /* ---- lafz ---- */
       var taken=[],SKIP='a,button,summary,label,input,select,textarea,nav,header,script,style,noscript,video,[hidden],.avatar-front,.avatar-close,.welcome';
+      var SACRED=/\b(syed|nauman|ali|allah|muhammad|mohammad|mohammed|bismillah|islam\w*|muslim|quran|qur'an|hadith|sunnah|nabi|rasool|hazrat|imam|madina|medina|makkah|mecca|kaaba|masjid|mosque|namaz|salah|dua|ramzan|ramadan|eid|hajj|umrah|zakat|ahmed|ahmad|hassan|hasan|hussain|husain|fatima|aisha|khadija|usman|umar|abu|bakr|abdul\w*|alhamdulillah|mashallah|masha|inshallah|insha|subhan\w*|jazak\w*|assalam\w*|salam|walaikum|khuda|rab)\b|[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufefc]/i;
       function words(){
         var out=[],top=scrollY+90,bottom=scrollY+innerHeight-12,vw=document.documentElement.clientWidth;
         var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node,re=/\S+/g,m,seen=new Map();
@@ -116,7 +122,8 @@
           if(info===undefined){
             info=null;
             var pr=p.getBoundingClientRect();
-            if(pr.width&&pr.bottom+scrollY>top&&pr.top+scrollY<bottom&&!p.closest(SKIP)){
+            var block=p.closest('h1,h2,h3,h4,h5,h6,p,li,blockquote,figcaption,dt,dd,address,td')||p;
+            if(pr.width&&pr.bottom+scrollY>top&&pr.top+scrollY<bottom&&!p.closest(SKIP)&&!SACRED.test(block.textContent)){
               var st=getComputedStyle(p),op=1,q=p;
               while(q&&q!==document.body){op*=+getComputedStyle(q).opacity;q=q.parentElement}
               if(st.visibility!=='hidden'&&op>.9)info=parseFloat(st.fontSize);
@@ -215,25 +222,54 @@
       var held=null;
       function vw(){return document.documentElement.clientWidth}
       function floorAt(w){return w.bottom+H*.05}
-      function holding(){   /* uthaya hua lafz haath ke saath chalta hai */
+      function holding(){
         if(!held)return;
-        hand.getWorldPosition(v3);
-        var x=px+v3.x*ppu,y=py+drop-v3.y*ppu;
-        held.el.style.transform='translate('+(x-held.w.x-held.w.w/2)+'px,'+(y-held.w.boxTop-held.w.h/2)+'px) rotate('+(held.tilt||0)+'deg)';
+        var m=handsAt(),x=px+m.x*ppu,y=py+drop-m.y*ppu;
+        held.el.style.transition='none';
+        held.el.style.transform='translate('+(x-held.w.x-held.w.w/2)+'px,'+(y-held.w.boxTop-held.w.h/2)+'px) scale('+held.k+')';
       }
+      /* latakna: haath ek jagah jame rehte hain, jism un ke neeche jhoolta hai */
+      var anchor=null,rope=null;
+      function ropeOn(x,top){ropeOff();rope=document.createElement('div');rope.className='avatar-rope';rope.style.left=(x-2)+'px';rope.style.top=top+'px';holder.appendChild(rope)}
+      function ropeOff(){if(rope){rope.remove();rope=null}}
+      /* haathon ko (x,y0) se (x,y1) tak le jao, secs mein. pivot: jhoolne ka markaz */
+      function hangMove(x,y0,y1,secs,clipName,swing,pivot){var t=0,sx,sy;return {begin:function(){
+          var m=handsAt();sx=px+m.x*ppu;sy=py+drop-m.y*ppu;wantYaw=0;play(clipName);anchor={x:sx,y:sy,a:0}},
+        update:function(dt){t+=dt;var k=Math.min(1,t/secs),j=Math.min(1,t/.4),Y=(y0===null?sy:y0),Z=(y1===null?Y:y1);
+          var ty=Y+(Z-Y)*k,a=swing*Math.sin(t*2.6)*Math.min(1,t);
+          anchor.a=-a;
+          var L=pivot===null?0:Math.max(0,ty-pivot);
+          anchor.x=sx+(x+L*Math.sin(a*Math.PI/180)-sx)*j;anchor.y=sy+(ty-sy)*j;
+          if(rope){var top=parseFloat(rope.style.top);rope.style.height=Math.max(0,anchor.y-top)+'px';rope.style.transform='rotate('+(-a)+'deg)'}
+          return t>=secs}}}
+      function letGo(){return call(function(){anchor=null;ropeOff()})}
+      function headerY(){return scrollY+72}
+      /* upar se rassi par utro */
+      function ropeIn(x){var top=headerY(),end=floorY()-H*1.15;
+        return [call(function(){px=x;py=top+H*1.1;current=null;mixer.stopAllAction();play('Climb');ropeOn(x,top)}),
+          hangMove(x,top+H*.15,Math.max(top+H*.2,end),3,'Climb',6,top),hangMove(x,null,null,2,'Hang',9,top),letGo(),jumpTo(x,floorY()),doClip('Wave')]}
+      function ropeUp(x){var top=headerY();
+        return [jumpTo(x,floorY()),call(function(){ropeOn(x,top)}),hangMove(x,floorY()-H*1.2,top+H*.2,4,'Climb',4,top),
+          hangMove(x,top+H*.2,top-H*1.2,1.5,'Climb',0,top),letGo(),wait(.6)].concat(ropeIn(clampX(x+H)))}
+
       /* ek clip chalao aur us ke beech mein theek waqt par kuch karo */
       function during(n,at,fn){var t=0,done=false;return {begin:function(){t=0;done=false;current=null;mixer.stopAllAction();play(n)},
         update:function(dt){t+=dt;if(!done&&t>=at){done=true;fn()}return t>=dur(n)}}}
-      function pickUp(w){return during('PickUp',dur('PickUp')*.34,function(){var el=grab(w);if(el)held={el:el,w:w,tilt:0}})}
+      function pickUp(w){return during('PickUp',lift.t,function(){var el=grab(w);if(el)held={el:el,w:w,k:Math.min(1,H*.6/w.w,H*.24/w.fs)}})}
       function move(el,x,y,r,sx,sy,secs){el.style.transition='transform '+secs+'s cubic-bezier(.3,1.4,.5,1)';el.style.transform='translate('+x+'px,'+y+'px) rotate('+r+'deg) scale('+sx+','+sy+')'}
       function toss(el,vx,vy,limit){flying={el:el,x:limit.x,y:limit.y,r:0,vx:vx,vy:vy,vr:vx>0?220:-220,side:limit.side,rest:false,t:0}}
 
       var games={
+        /* lafz se latak kar jhoolo */
+        hang:function(w){var x=clampX(w.x+w.w/2),low=Math.min(floorY(),w.bottom+H*1.35);
+          return [jumpTo(x,low),hangMove(x,w.bottom,w.bottom,4.5,'Hang',8,null),letGo(),jumpTo(x,low),doClip(pick(['Wave','Laugh','Cheer']))]},
+        rope:function(w){return ropeIn(clampX(w.x+w.w/2))},
+        climb:function(w){return ropeUp(clampX(w.x+w.w/2))},
         /* uthao, le kar chalo, doosri jagah rakho, phir wapas */
         carry:function(w){
           var d=w.x+w.w/2<vw()/2?1:-1,y=floorAt(w),x=clampX(w.x+w.w/2-d*H*.2),to=clampX(x+d*H*1.8);
-          return [jumpTo(x,y),call(function(){face(d)}),wait(.3),pickUp(w),walkTo(to,'Walk'),call(function(){wantYaw=0}),doClip('LookAround',2.5),
-            walkTo(x,'Walk'),call(function(){face(d)}),during('PickUp',dur('PickUp')*.34,function(){if(held){move(held.el,0,0,0,1,1,.35);held=null}}),
+          return [jumpTo(x,y),call(function(){face(d)}),wait(.3),pickUp(w),walkTo(to,'Carry'),call(function(){wantYaw=0}),wait(1),
+            walkTo(x,'Carry'),call(function(){face(d)}),during('PickUp',lift.t,function(){if(held){move(held.el,0,0,0,1,1,.35);held=null}}),
             call(release),doClip('Wave')];
         },
         /* uthao aur hawa mein phenko */
@@ -241,8 +277,8 @@
           var d=w.x+w.w/2<vw()/2?1:-1,y=floorAt(w),x=clampX(w.x+w.w/2-d*H*.2);
           return [jumpTo(x,y),call(function(){face(d)}),wait(.3),pickUp(w),
             during('Throw',dur('Throw')*.55,function(){
-              if(!held)return;var h=held;held=null;hand.getWorldPosition(v3);
-              var ox=px+v3.x*ppu-h.w.x-h.w.w/2,oy=py+drop-v3.y*ppu-h.w.boxTop-h.w.h/2;
+              if(!held)return;var h=held;held=null;var m=handsAt();
+              var ox=px+m.x*ppu-h.w.x-h.w.w/2,oy=py+drop-m.y*ppu-h.w.boxTop-h.w.h/2;
               var room=d>0?vw()-(h.w.x+h.w.w)-12:-(h.w.x-12);
               toss(h.el,d*H*2.4,-H*2.6,{x:ox,y:oy,side:room});
             }),
@@ -298,16 +334,19 @@
       function pick(list){return list[Math.floor(Math.random()*list.length)]}
       function next(name,list){if(!bag[name]||!bag[name].length)bag[name]=list.slice().sort(function(){return Math.random()-.5});return bag[name].pop()}
 
-      function cancel(){queue=[];step=null;flying=null;held=null;release();wantDrop=0}
+      function cancel(){queue=[];step=null;flying=null;held=null;anchor=null;ropeOff();release();wantDrop=0}
       function run_(steps){queue=steps}
       function decide(forced){
         var list=words(),pics=pictures();
         if((list.length||pics.length)&&(forced||Math.random()<.75)){
-          var g=forced||next('game',['kick','carry','flip','sit','throw','peek','push','behind','squash','stand','front','carry','flip','kick']);
+          var g=forced||next('game',['kick','carry','flip','sit','throw','peek','push','behind','squash','stand','front','hang','rope','climb','carry','hang','kick']);
           if(g==='peek'){if(pics.length){run_(games.peek(pick(pics)));return true}}
           else{
             var fit=list.filter(function(w){
+              /* jo lafz alag nikala hi na ja sake, us par khali haath wala natak nahi */
+              if(/kick|carry|throw|flip|push|squash/.test(g)&&/flex|grid/.test(getComputedStyle(w.node.parentNode).display))return false;
               if(g==='sit'||g==='stand'||g==='squash')return w.top-scrollY>H*1.4+60;
+              if(g==='hang')return w.bottom+H*1.3<scrollY+innerHeight&&w.fs>=20;
               if(w.bottom-scrollY<H+70)return false;
               return g!=='kick'&&g!=='push'||w.w<vw()*.6;
             });
@@ -327,10 +366,18 @@
         cancel();run_([doClip(name)]);
       }
       /* scroll ke baad agar avatar nazar se bahar ho to upar se kood kar aata hai */
-      function comeIn(){
-        cancel();var x=clampX(Math.random()*document.documentElement.clientWidth);
-        px=x;py=scrollY+H*.7;current=null;mixer.stopAllAction();
-        run_([jumpTo(x,floorY()),doClip('Wave')]);
+      function comeIn(how){
+        cancel();var vwide=document.documentElement.clientWidth,x=clampX(Math.random()*vwide);
+        current=null;mixer.stopAllAction();play('Idle');
+        how=how||next('entry',['rope','left','right','up','hang','drop']);
+        var w=words().filter(function(q){return q.fs>=20&&q.bottom+H*1.3<scrollY+innerHeight});
+        if(how==='hang'&&!w.length)how='rope';
+        if(how==='rope'){px=x;py=headerY()+H*1.1;run_(ropeIn(x))}
+        else if(how==='left'||how==='right'){px=how==='left'?-H*.5:vwide+H*.5;py=floorY();run_([walkTo(clampX(how==='left'?vwide*.22:vwide*.72),'Run'),doClip('Wave')])}
+        else if(how==='up'){px=x;py=floorY()+H*1.3;run_([jumpTo(x,floorY()),doClip('Cheer')])}
+        else if(how==='hang'){var q=pick(w),hx=clampX(q.x+q.w/2),top=headerY();px=hx;py=top;
+          run_([hangMove(hx,top,q.bottom,1.1,'Hang',10,null),hangMove(hx,q.bottom,q.bottom,2.5,'Hang',8,null),letGo(),jumpTo(hx,Math.min(floorY(),q.bottom+H*1.35)),doClip('Wave')])}
+        else{px=x;py=scrollY+H*.7;run_([jumpTo(x,floorY()),doClip('Wave')])}
       }
 
       function tick(){
@@ -381,7 +428,7 @@
       if(still){px=inView?home:H*.5;play('Idle');mixer.update(0);draw()}
       else{run_([walkTo(inView?home:H*.8,'Walk'),doClip('Wave'),wait(1),call(function(){decide('kick')})]);run()}
       window.heroAvatar={
-        act:function(g){cancel();return decide(g)},held:function(){return !!held},taken:function(){return taken.length},
+        act:function(g){cancel();return decide(g)},enter:function(h){comeIn(h)},held:function(){return !!held},taken:function(){return taken.length},
         play:react,
         state:function(){return {clip:clip,x:Math.round(px),y:Math.round(py-scrollY),busy:!!(step||queue.length),moved:!!flying,words:words().length}}
       };
